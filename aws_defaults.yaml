@@ -1,0 +1,11 @@
+resources:
+  # Default resources created in every environment for every AWS project
+  - type: account_name
+  - type: vpc
+    count: 1
+  - type: kms_key
+    count: 1
+    key_purpose: general
+  - type: iam_service_account
+    count: 1
+    service_name: snowreader

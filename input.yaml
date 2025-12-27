@@ -1,0 +1,70 @@
+provider: aws
+project_acronym: wap
+additional_environment_shorthands:
+  pre: r
+  uat: u
+resources:
+  dev:
+    - type: s3
+      count: 1
+      target_service: webservices
+      lifecycle_rule: 30days
+      versioning: enabled
+    - type: s3
+      count: 1
+      target_service: webservices
+      lifecycle_rule: 90days
+      versioning: disabled
+    - type: s3
+      count: 1
+      target_service: cloudtrail
+      lifecycle_rule: 30days
+      versioning: enabled
+    - type: ec2
+      count: 2
+      instance_type: t3.medium
+      os: Windows Server 2022
+      volumes:
+        - size: 100
+          mount_point: "C:\\"
+        - size: 200
+          mount_point: "D:\\"
+    # IAM resources for testing
+    - type: iam_role
+      count: 2
+      service_name: lambda
+    - type: iam_policy
+      count: 1
+      service_name: s3readonly
+    - type: iam_group
+      count: 1
+      role_name: developers
+    # KMS keys for testing
+    - type: kms_key
+      count: 2
+      key_purpose: database
+  pre:
+    - type: s3
+      count: 1
+      target_service: api
+      lifecycle_rule: 60days
+      versioning: enabled
+    - type: ec2
+      count: 1
+      instance_type: t3.large
+      os: Windows Server 2022
+      volumes:
+        - size: 150
+          mount_point: "C:\\"
+        - size: 300
+          mount_point: "E:\\"
+  uat:
+    - type: ec2
+      count: 1
+      instance_type: t3.small
+      os: Amazon Linux 2023
+      volumes:
+        - size: 50
+          mount_point: "/dev/xvda"
+        - size: 100
+          mount_point: "/dev/xvdb"

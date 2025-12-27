@@ -1,0 +1,114 @@
+Config:
+  General:
+    Company: abcde
+    IaaS_Prefix: abcde4
+  # Environment shorthand for EC2/VM naming
+  Environments:
+    dev: d
+    tst: t
+    stg: s
+    prd: p
+  AWS:
+    prefixes:
+      account_name_prefix: ABCDE-C-SME
+      ec2_prefix: wv
+      s3_prefix: s3
+      rds_prefix: rds
+      vpc_prefix: vpc
+      subnet_prefix: snet
+      iam_role_prefix: role
+      iam_policy_prefix: policy
+      iam_group_prefix: group
+      iam_service_account_prefix: serviceaccount
+      kms_key_prefix: kms
+    templates:
+      account_name: "{account_name_prefix}-{project_acronym}{environment}"
+      # EC2 uses short format with 15 char limit: {iaas_prefix}{ec2_prefix}{env_short}{project_acronym}{counter}
+      ec2: "{iaas_prefix}{ec2_prefix}{env_short}{project_acronym}{counter}"
+      # Other resources: {prefix}-{company}-{?target_service}-{project_acronym}-{environment}-{counter}
+      # Optional variables marked with {?variable} - only included if defined in input
+      s3: "{s3_prefix}-{company}-{?target_service}-{project_acronym}-{environment}-{counter}"
+      rds: "{rds_prefix}-{company}-{?target_service}-{project_acronym}-{environment}-{counter}"
+      vpc: "{vpc_prefix}-{company}-{project_acronym}-{environment}-{counter}"
+      subnet: "{subnet_prefix}-{company}-{project_acronym}-{environment}-{counter}"
+      # IAM resources
+      iam_role: "{iam_role_prefix}-{company}-{?service_name}-{project_acronym}-{environment}-{counter}"
+      iam_policy: "{iam_policy_prefix}-{company}-{?service_name}-{project_acronym}-{environment}-{counter}"
+      iam_group: "{iam_group_prefix}-{company}-{?role_name}-{project_acronym}-{environment}-{counter}"
+      iam_service_account: "{iam_service_account_prefix}-{company}-{?service_name}-{environment}-{counter}"
+      # KMS keys
+      kms_key: "{kms_key_prefix}-{company}-{?key_purpose}-{project_acronym}-{environment}-{counter}"
+  Azure:
+    prefixes:
+      subscription_name_prefix: ABC-DEF-COM-ABCDE
+      vm_prefix: mv
+      storage_prefix: st
+      sql_prefix: sql
+      vnet_prefix: vnet
+      subnet_prefix: snet
+      rbac_role_prefix: role
+      sp_prefix: sp
+      mi_prefix: mi
+      keyvault_key_prefix: kv
+    templates:
+      subscription_name: "{subscription_name_prefix}-{project_acronym}{environment}"
+      # VMs use short format with 15 char limit: {iaas_prefix}{vm_prefix}{env_short}{project_acronym}{counter}
+      vm: "{iaas_prefix}{vm_prefix}{env_short}{project_acronym}{counter}"
+      # Other resources: {prefix}-{company}-{?target_service}-{project_acronym}-{environment}-{counter}
+      # Optional variables marked with {?variable} - only included if defined in input
+      storage: "{storage_prefix}-{company}-{?target_service}-{project_acronym}-{environment}-{counter}"
+      sql: "{sql_prefix}-{company}-{?target_service}-{project_acronym}-{environment}-{counter}"
+      vnet: "{vnet_prefix}-{company}-{project_acronym}-{environment}-{counter}"
+      subnet: "{subnet_prefix}-{company}-{project_acronym}-{environment}-{counter}"
+      # RBAC and identity resources
+      custom_role: "{rbac_role_prefix}-{company}-{?role_name}-{project_acronym}-{environment}-{counter}"
+      service_principal: "{sp_prefix}-{company}-{?service_name}-{project_acronym}-{environment}-{counter}"
+      managed_identity: "{mi_prefix}-{company}-{?service_name}-{project_acronym}-{environment}-{counter}"
+      # Key Vault keys
+      keyvault_key: "{keyvault_key_prefix}-{company}-{?key_purpose}-{project_acronym}-{environment}-{counter}"
+  OCI:
+    prefixes:
+      vm_prefix: ov
+      storage_prefix: os
+      vcn_prefix: vcn
+      subnet_prefix: snet
+      oci_policy_prefix: policy
+      oci_group_prefix: group
+      dyn_group_prefix: dyngrp
+      vault_key_prefix: vault
+    templates:
+      # VMs use short format with 15 char limit: {iaas_prefix}{vm_prefix}{env_short}{project_acronym}{counter}
+      vm: "{iaas_prefix}{vm_prefix}{env_short}{project_acronym}{counter}"
+      # Other resources: {prefix}-{company}-{?target_service}-{project_acronym}-{environment}-{counter}
+      # Optional variables marked with {?variable} - only included if defined in input
+      storage: "{storage_prefix}-{company}-{?target_service}-{project_acronym}-{environment}-{counter}"
+      vcn: "{vcn_prefix}-{company}-{project_acronym}-{environment}-{counter}"
+      subnet: "{subnet_prefix}-{company}-{project_acronym}-{environment}-{counter}"
+      # IAM resources
+      iam_policy: "{oci_policy_prefix}-{company}-{?service_name}-{project_acronym}-{environment}-{counter}"
+      iam_group: "{oci_group_prefix}-{company}-{?role_name}-{project_acronym}-{environment}-{counter}"
+      dynamic_group: "{dyn_group_prefix}-{company}-{?service_name}-{project_acronym}-{environment}-{counter}"
+      # Vault keys
+      vault_key: "{vault_key_prefix}-{company}-{?key_purpose}-{project_acronym}-{environment}-{counter}"
+  GCP:
+    prefixes:
+      vm_prefix: gv
+      storage_prefix: gs
+      vpc_prefix: vpc
+      subnet_prefix: snet
+      sa_prefix: sa
+      gcp_role_prefix: role
+      cloud_kms_prefix: kms
+    templates:
+      # VMs use short format with 15 char limit: {iaas_prefix}{vm_prefix}{env_short}{project_acronym}{counter}
+      vm: "{iaas_prefix}{vm_prefix}{env_short}{project_acronym}{counter}"
+      # Other resources: {prefix}-{company}-{?target_service}-{project_acronym}-{environment}-{counter}
+      # Optional variables marked with {?variable} - only included if defined in input
+      storage: "{storage_prefix}-{company}-{?target_service}-{project_acronym}-{environment}-{counter}"
+      vpc: "{vpc_prefix}-{company}-{project_acronym}-{environment}-{counter}"
+      subnet: "{subnet_prefix}-{company}-{project_acronym}-{environment}-{counter}"
+      # IAM resources (note: service_account uses env_short due to 30-char GCP limit)
+      service_account: "{sa_prefix}-{company}-{?service_name}-{project_acronym}-{env_short}-{counter}"
+      custom_iam_role: "{gcp_role_prefix}_{company}_{?role_name}_{project_acronym}_{environment}_{counter}"
+      # Cloud KMS keys
+      cloud_kms_key: "{cloud_kms_prefix}-{company}-{?key_purpose}-{project_acronym}-{environment}-{counter}"
