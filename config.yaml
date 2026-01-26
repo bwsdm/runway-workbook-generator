@@ -1,6 +1,6 @@
 Config:
   General:
-    Company: abcde
+    Company: AbCDE
     IaaS_Prefix: abcde4
   # Environment shorthand for EC2/VM naming
   Environments:
@@ -10,7 +10,7 @@ Config:
     prd: p
   AWS:
     prefixes:
-      account_name_prefix: ABCDE-C-SME
+      account_name_prefix: AbCDE-C-SME
       ec2_prefix: wv
       s3_prefix: s3
       rds_prefix: rds
@@ -21,23 +21,28 @@ Config:
       iam_group_prefix: group
       iam_service_account_prefix: serviceaccount
       kms_key_prefix: kms
+      security_group_prefix: sgrp
+      vpc_endpoint_prefix: vpce
     templates:
       account_name: "{account_name_prefix}-{project_acronym}{environment}"
       # EC2 uses short format with 15 char limit: {iaas_prefix}{ec2_prefix}{env_short}{project_acronym}{counter}
       ec2: "{iaas_prefix}{ec2_prefix}{env_short}{project_acronym}{counter}"
       # Other resources: {prefix}-{company}-{?target_service}-{project_acronym}-{environment}-{counter}
       # Optional variables marked with {?variable} - only included if defined in input
-      s3: "{s3_prefix}-{company}-{?target_service}-{project_acronym}-{environment}-{counter}"
-      rds: "{rds_prefix}-{company}-{?target_service}-{project_acronym}-{environment}-{counter}"
+      s3: "{s3_prefix}-{company}-{?target_service}-{project_acronym}-{environment}"
+      rds: "{rds_prefix}-{company}-{?target_service}-{project_acronym}-{environment}"
       vpc: "{vpc_prefix}-{company}-{project_acronym}-{environment}-{counter}"
-      subnet: "{subnet_prefix}-{company}-{project_acronym}-{environment}-{counter}"
+      subnet: "{subnet_prefix}-{company}-{project_acronym}-{subnet_purpose}-{environment}-{public_or_private}-{counter}-{availability_zone}"
       # IAM resources
-      iam_role: "{iam_role_prefix}-{company}-{?service_name}-{project_acronym}-{environment}-{counter}"
+      iam_identity_provider: "{idp_name}"
+      iam_role: "{iam_role_prefix}-{company}-{?service_name}-{project_acronym}-{environment}"
       iam_policy: "{iam_policy_prefix}-{company}-{?service_name}-{project_acronym}-{environment}-{counter}"
-      iam_group: "{iam_group_prefix}-{company}-{?role_name}-{project_acronym}-{environment}-{counter}"
+      iam_group: "{iam_group_prefix}-{company}-{?role_name}-{project_acronym}-{environment}"
       iam_service_account: "{iam_service_account_prefix}-{company}-{?service_name}-{environment}-{counter}"
       # KMS keys
       kms_key: "{kms_key_prefix}-{company}-{?key_purpose}-{project_acronym}-{environment}-{counter}"
+      security_group: "{security_group_prefix}-{company}-{project_acronym}-{environment}-{sgrp_purpose}-{?sgrp_usecase}"
+      vpc_endpoint: "{vpc_endpoint_prefix}-{company}-{service_name}-{project_acronym}-{environment}"
   Azure:
     prefixes:
       subscription_name_prefix: ABC-DEF-COM-ABCDE

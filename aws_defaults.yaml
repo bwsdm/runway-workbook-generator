@@ -1,11 +1,24 @@
 resources:
   # Default resources created in every environment for every AWS project
   - type: account_name
-  - type: vpc
+  - type: iam_identity_provider
     count: 1
-  - type: kms_key
+    idp_name: SAML_Entra_SSO
+    arn: "arn:aws:iam::{account_number}:saml-provider/{idp_name}"
+  - type: s3
     count: 1
-    key_purpose: general
+    target_service: access_logging
+  - type: iam_service_account
+    count: 1
+    service_name: wizaccess
+  - type: iam_service_account
+    count: 1
+    service_name: samlprovisioning
   - type: iam_service_account
     count: 1
     service_name: snowreader
+  - type: kms_key
+    count: 1
+    key_purpose: cloudtrail
+  - type: security_group
+    sgrp_purpose: app 
